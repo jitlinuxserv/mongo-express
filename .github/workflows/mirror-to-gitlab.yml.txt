@@ -1,0 +1,43 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - '**'
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to GitLab
+        env:
+          GITLAB_REPO_URL: ${{ secrets.GITLAB_REPO_URL }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+
+        run: |
+          git config --global user.email "linuxserverub@gmail.com"
+          git config --global user.name "linuxserverub"
+
+          # Example:
+          # https://gitlab.com/username/repo.git
+          git remote add gitlab "${GITLAB_REPO_URL}"
+
+          # Create GitLab Basic Auth header
+          AUTH=$(printf "oauth2:%s" "${GITLAB_TOKEN}" | base64 -w 0)
+
+          # Push all branches
+          git -c http.extraHeader="Authorization: Basic ${AUTH}" \
+            push gitlab --all --force
+
+          # Push all tags
+          git -c http.extraHeader="Authorization: Basic ${AUTH}" \
+            push gitlab --tags --force
