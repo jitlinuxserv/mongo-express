@@ -2814,7 +2814,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bson@npm:^7.1.1":
+"bson@npm:^7.1.1, bson@npm:^7.2.0":
   version: 7.2.0
   resolution: "bson@npm:7.2.0"
   checksum: 10/a768e55d328a5961aa1bda0f1d1ea619e8bab911fb72018ca5c779000ae538cfc0cc8082fe75d4e941cb8ee928b6a7377b10bc0eb75872f36cdfaac8380512c6
@@ -6826,7 +6826,7 @@ __metadata:
     body-parser: "npm:^2.2.2"
     bootstrap: "npm:^5.3.8"
     bootstrap-paginator-2: "npm:^2.0.0"
-    bson: "npm:^6.10.4"
+    bson: "npm:^7.2.0"
     chai: "npm:^5.2.1"
     clean-webpack-plugin: "npm:^4.0.0"
     codemirror: "npm:^6.0.2"
